@@ -41,7 +41,7 @@ Copy-Item -LiteralPath (Join-Path $awdlMingw '..\licenses\winpthreads\COPYING') 
 @"
 PulseIt - quick local setup
 
-1. Plug in the tested TP-Link Archer T3U (2357:012D, already using WinUSB).
+1. Plug in the tested TP-Link Archer T3U (2357:012e, already using WinUSB).
 2. Open PulseIt.exe and accept the Windows administrator prompt.
 3. Click Start receiving. On iPhone choose Share > AirDrop > Windows PC.
 4. Approve incoming files on this PC. Received files opens your Downloads folder.

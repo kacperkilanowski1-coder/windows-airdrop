@@ -96,7 +96,7 @@ int main(int argc, char **argv) {
 	libusb_set_option(ctx, LIBUSB_OPTION_LOG_LEVEL, LIBUSB_LOG_LEVEL_ERROR);
 
 	const uint16_t vid = getenv("DEVOURER_VID") ? strtol(getenv("DEVOURER_VID"), nullptr, 0) : 0x2357;
-	const uint16_t pid = getenv("DEVOURER_PID") ? strtol(getenv("DEVOURER_PID"), nullptr, 0) : 0x012d;
+	const uint16_t pid = getenv("DEVOURER_PID") ? strtol(getenv("DEVOURER_PID"), nullptr, 0) : 0x012e;
 	libusb_device_handle *h = libusb_open_device_with_vid_pid(ctx, vid, pid);
 	if (!h) {
 		fprintf(stderr, "no adapter %04x:%04x (is it bound to WinUSB?)\n", vid, pid);

@@ -19,7 +19,7 @@
 | On your Windows PC | On your iPhone |
 | --- | --- |
 | Windows x64; tested on Windows 11 | A nearby, unlocked iPhone |
-| **TP-Link Archer T3U — USB ID `2357:012d`** | AirDrop: **Everyone for 10 Minutes** |
+| **TP-Link Archer T3U — USB ID `2357:012e`** | AirDrop: **Everyone for 10 Minutes** |
 | Working Bluetooth | No extra app |
 | Administrator access for driver setup | Accept incoming files when asked |
 

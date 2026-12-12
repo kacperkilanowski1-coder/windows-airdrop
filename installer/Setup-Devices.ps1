@@ -7,10 +7,10 @@ $legacyRoot = Join-Path $env:ProgramData 'PulseDrop'
 if (-not (Test-Path $stateRoot) -and (Test-Path $legacyRoot)) {
     try { Move-Item -LiteralPath $legacyRoot -Destination $stateRoot } catch { $stateRoot = $legacyRoot }
 }
-$devicePattern = '^USB\\VID_2357&PID_012D\\'
+$devicePattern = '^USB\\VID_2357&PID_012e\\'
 function Device {
     $found = @(Get-PnpDevice -PresentOnly | Where-Object InstanceId -Match $devicePattern)
-    if ($found.Count -ne 1) { throw "Connect exactly one Archer T3U (2357:012d). Found $($found.Count)." }
+    if ($found.Count -ne 1) { throw "Connect exactly one Archer T3U (2357:012e). Found $($found.Count)." }
     return $found[0]
 }
 function Service($id) { (Get-PnpDeviceProperty -InstanceId $id -KeyName DEVPKEY_Device_Service).Data }
@@ -19,7 +19,7 @@ function RestoreInf {
     $saved = @(Get-ChildItem $backup -Filter '*.inf' -Recurse -ErrorAction SilentlyContinue | Where-Object { (Get-Content $_.FullName -Raw) -match '(?im)^Class\s*=\s*Net\s*$' })
     if ($saved.Count -eq 1) { return $saved[0].FullName }
     $inbox = Join-Path $env:WINDIR 'INF\netrtwlanu.inf'
-    if ((Test-Path $inbox) -and (Get-Content $inbox -Raw) -match '(?i)USB\\VID_2357&PID_012D') { return $inbox }
+    if ((Test-Path $inbox) -and (Get-Content $inbox -Raw) -match '(?i)USB\\VID_2357&PID_012e') { return $inbox }
     throw 'No saved or compatible inbox Wi-Fi driver is available. Keep WinUSB and install the original TP-Link Wi-Fi driver before restoring.'
 }
 function ForceDriver($inf) {
@@ -31,7 +31,7 @@ public static class PulseUsbRestore {
 }
 '@
     $reboot = $false
-    if (-not [PulseUsbRestore]::UpdateDriverForPlugAndPlayDevices([IntPtr]::Zero, 'USB\VID_2357&PID_012D', $inf, 1, [ref]$reboot)) { throw (New-Object ComponentModel.Win32Exception([Runtime.InteropServices.Marshal]::GetLastWin32Error())) }
+    if (-not [PulseUsbRestore]::UpdateDriverForPlugAndPlayDevices([IntPtr]::Zero, 'USB\VID_2357&PID_012e', $inf, 1, [ref]$reboot)) { throw (New-Object ComponentModel.Win32Exception([Runtime.InteropServices.Marshal]::GetLastWin32Error())) }
     if ($reboot) { Write-Output 'Windows requested a reboot to complete the driver change.' }
 }
 if ($Action -eq 'Cleanup') {

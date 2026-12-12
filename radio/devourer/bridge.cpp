@@ -151,8 +151,8 @@ int main(int argc, char **argv) {
                 libusb_context *ctx = nullptr;
                 if (libusb_init(&ctx) < 0) throw std::runtime_error("libusb init failed");
                 session.adopt_context(ctx);
-                auto handle = libusb_open_device_with_vid_pid(ctx, 0x2357, 0x012d);
-                if (!handle) throw std::runtime_error("no T3U 2357:012d on WinUSB");
+                auto handle = libusb_open_device_with_vid_pid(ctx, 0x2357, 0x012e);
+                if (!handle) throw std::runtime_error("no T3U 2357:012e on WinUSB");
                 int speed = libusb_get_device_speed(libusb_get_device(handle));
                 // USB 3 PHY parameter for the D-cut 8822B (rtw88 usb3_param_8822b: PHY register
                 // 0x01 = 0xA841), written before the switch as rtw88's probe does. Only while
@@ -172,7 +172,7 @@ int main(int argc, char **argv) {
                     // on a USB 2 port it simply comes back at 480 Mbit/s.
                     std::this_thread::sleep_for(std::chrono::milliseconds(1500));
                     for (int i = 0; i < 40 && !handle; i++) {
-                        handle = libusb_open_device_with_vid_pid(ctx, 0x2357, 0x012d);
+                        handle = libusb_open_device_with_vid_pid(ctx, 0x2357, 0x012e);
                         if (!handle) std::this_thread::sleep_for(std::chrono::milliseconds(250));
                     }
                     if (!handle) throw std::runtime_error("T3U did not return after the USB 3 switch; replug the adapter");

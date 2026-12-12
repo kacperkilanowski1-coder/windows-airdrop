@@ -2,7 +2,7 @@
 
 Recorded October 18, 2026; speed notes updated October 21, 2026. This is a developer preview.
 
-- Hardware qualification is limited to Archer T3U `2357:012d` and iPhone 14 Pro Max. Other hardware and OS combinations are unverified.
+- Hardware qualification is limited to Archer T3U `2357:012e` and iPhone 14 Pro Max. Other hardware and OS combinations are unverified.
 - Earlier builds completed bidirectional transfers, including a 135.6 MB outgoing video. The 0.2.7 startup fix passed ten adapter start/stop cycles and stopping during discovery. Current-build iPhone-to-PC transfers of an 80 MB file completed repeatedly; current-build PC-to-iPhone transfers and live BLE qualification remain pending.
 - Discovery can expire with the phone's Everyone window or blocked Windows BLE advertising. Retained UI rows require endpoint verification before sending.
 - Bluetooth recovery may interrupt accessories. Intel Bluetooth controller timeouts have occurred during investigation; attribution to PulseIt is unestablished. Controller failure may require a Windows restart. PnP/service status alone does not prove working Bluetooth.
